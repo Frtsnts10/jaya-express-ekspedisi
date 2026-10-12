@@ -1,8 +1,6 @@
 <?php
 declare(strict_types=1);
 
-session_start();
-
 const SITE_NAME = 'Jaya Express';
 const SITE_TAGLINE = 'Ekspedisi cepat, aman, dan transparan ke seluruh Indonesia';
 const SITE_PHONE = '+62 21 5000 1234';
@@ -23,17 +21,27 @@ function e(string $v): string
     return htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-function csrf_token(): string
+// Stateless CSRF token (serverless has no shared session storage): "<time>.<hmac>"
+function csrf_secret(): string
 {
-    if (empty($_SESSION['csrf'])) {
-        $_SESSION['csrf'] = bin2hex(random_bytes(32));
-    }
-    return $_SESSION['csrf'];
+    return getenv('CSRF_SECRET') ?: 'change-me-set-CSRF_SECRET-env';
 }
 
-function csrf_valid(?string $t): bool
+function csrf_token(): string
 {
-    return is_string($t) && hash_equals($_SESSION['csrf'] ?? '', $t);
+    $t = (string)time();
+    return $t . '.' . hash_hmac('sha256', $t, csrf_secret());
+}
+
+function csrf_valid(?string $token): bool
+{
+    if (!is_string($token) || !str_contains($token, '.')) {
+        return false;
+    }
+    [$t, $sig] = explode('.', $token, 2);
+    return ctype_digit($t)
+        && (time() - (int)$t) < 7200
+        && hash_equals(hash_hmac('sha256', $t, csrf_secret()), $sig);
 }
 
 function rupiah(int $n): string
