@@ -22,12 +22,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$errors) {
         $line = json_encode(['at' => date('c')] + $in, JSON_UNESCAPED_UNICODE) . PHP_EOL;
-        if (file_put_contents(__DIR__ . '/storage/messages.jsonl', $line, FILE_APPEND | LOCK_EX) === false) {
-            $errors[] = 'Gagal menyimpan pesan, coba lagi nanti.';
-        } else {
-            $ok = true;
-            $in = array_fill_keys(array_keys($in), '');
-        }
+        // Serverless disk is read-only: log to stdout/stderr (visible in Vercel logs).
+        // Replace with email (SMTP/Resend) or a database for production.
+        error_log('KONTAK ' . trim($line));
+        @file_put_contents(__DIR__ . '/storage/messages.jsonl', $line, FILE_APPEND | LOCK_EX);
+        $ok = true;
+        $in = array_fill_keys(array_keys($in), '');
     }
 }
 require __DIR__ . '/includes/header.php';
