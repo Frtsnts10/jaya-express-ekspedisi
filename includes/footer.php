@@ -18,5 +18,10 @@
   <div class="wrap copy">© <?= date('Y') ?> <?= e(SITE_NAME) ?> Ekspedisi. Seluruh hak cipta dilindungi.</div>
 </footer>
 <script src="assets/js/app.js"></script>
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </body>
 </html>
