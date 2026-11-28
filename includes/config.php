@@ -22,6 +22,21 @@ const NAV = [
     'kontak.php'  => 'Kontak',
 ];
 
+/** URL dasar situs untuk tautan absolut (QR). Set env SITE_URL, mis. https://jaya-express.com */
+function site_url(): string
+{
+    $env = trim((string)getenv('SITE_URL'));
+    if ($env !== '') {
+        return rtrim($env, '/');
+    }
+    $host = (string)($_SERVER['HTTP_HOST'] ?? '');
+    if (!preg_match('/^[A-Za-z0-9.-]+(:\d{1,5})?$/', $host)) {
+        return 'https://jaya-express.com';
+    }
+    $https = !empty($_SERVER['HTTPS']) || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+    return ($https ? 'https://' : 'http://') . $host;
+}
+
 function tel(string $n): string
 {
     return 'tel:+62' . ltrim(preg_replace('/\D/', '', $n), '0');
