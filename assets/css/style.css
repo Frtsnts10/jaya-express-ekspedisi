@@ -82,3 +82,32 @@ th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}th{b
   .row,.row3{grid-template-columns:1fr}
   .form.inline{flex-direction:column;align-items:stretch}
 }
+
+/* Carousel: half the viewport so the hero and stats strip stay in view */
+.carousel{position:relative;height:50vh;min-height:300px;max-height:520px;overflow:hidden;background:var(--navy);color:#fff}
+.slides,.slide{height:100%}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+.slide.active{opacity:1;visibility:visible}
+.slide.s1{background:linear-gradient(120deg,#0b1f3a 0%,#13335f 55%,#ff6b1a 160%)}
+.slide.s2{background:linear-gradient(120deg,#0b1f3a 0%,#0f4c5c 70%,#1b7f8f 140%)}
+.slide.s3{background:linear-gradient(120deg,#1a1442 0%,#13335f 60%,#4338ca 150%)}
+.slide.s4{background:linear-gradient(120deg,#0b1f3a 0%,#13335f 50%,#16a34a 170%)}
+.slide-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:32px;padding-bottom:28px}
+.slide-copy{max-width:560px}
+.slide-copy h2{font-size:clamp(1.5rem,3.6vw,2.6rem);line-height:1.15;margin:.5em 0 .3em}
+.slide-copy p{margin:0 0 1.1em;opacity:.85;font-size:1.05rem}
+.slide-art{font-size:clamp(5rem,16vh,11rem);line-height:1;filter:drop-shadow(0 12px 24px rgba(0,0,0,.35))}
+.slide.active .slide-copy{animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.c-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.15);color:#fff;font-size:1.7rem;line-height:1;transition:background .15s}
+.c-arrow:hover{background:var(--orange)}
+.c-arrow.prev{left:14px}.c-arrow.next{right:14px}
+.c-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
+.c-dots button{width:10px;height:10px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.4);cursor:pointer;transition:width .25s,background .25s}
+.c-dots button.active{width:28px;background:var(--orange)}
+@media(max-width:820px){
+  .slide-art{display:none}
+  .c-arrow{display:none}
+  .slide-inner{padding-bottom:36px}
+}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}.slide.active .slide-copy{animation:none}}

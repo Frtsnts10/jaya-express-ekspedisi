@@ -1,8 +1,39 @@
 <?php
 require __DIR__ . '/includes/config.php';
 $services = require __DIR__ . '/data/services.php';
+$slides = [
+    ['cls' => 's1', 'icon' => '⚡', 'tag' => 'Express Next Day', 'title' => 'Tiba esok hari, tanpa menunggu lama', 'text' => 'Prioritas penanganan untuk rute Jawa dan Bali.', 'cta' => ['tarif.php', 'Cek Tarif']],
+    ['cls' => 's2', 'icon' => '🚛', 'tag' => 'Kargo Darat · Laut · Udara', 'title' => 'Muatan besar, solusi tepat', 'text' => 'Dari CDD hingga trailer, dari LCL hingga FCL.', 'cta' => ['layanan.php', 'Lihat Layanan']],
+    ['cls' => 's3', 'icon' => '🏬', 'tag' => 'Pergudangan & Fulfillment', 'title' => 'Simpan, kemas, kirim — satu atap', 'text' => 'Cocok untuk toko online yang ingin tumbuh cepat.', 'cta' => ['kontak.php', 'Hubungi Kami']],
+    ['cls' => 's4', 'icon' => '📍', 'tag' => 'Pelacakan Real-time', 'title' => 'Pantau posisi barang Anda kapan saja', 'text' => 'Masukkan nomor resi dan lihat setiap perjalanannya.', 'cta' => ['lacak.php', 'Lacak Kiriman']],
+];
 require __DIR__ . '/includes/header.php';
 ?>
+<section class="carousel" data-carousel aria-roledescription="carousel" aria-label="Promosi layanan">
+  <div class="slides">
+    <?php foreach ($slides as $i => $s): ?>
+      <div class="slide <?= e($s['cls']) ?><?= $i === 0 ? ' active' : '' ?>" role="group" aria-roledescription="slide" aria-label="<?= $i + 1 ?> dari <?= count($slides) ?>"<?= $i === 0 ? '' : ' aria-hidden="true"' ?>>
+        <div class="wrap slide-inner">
+          <div class="slide-copy">
+            <span class="pill"><?= e($s['tag']) ?></span>
+            <h2><?= e($s['title']) ?></h2>
+            <p><?= e($s['text']) ?></p>
+            <a class="btn btn-sm" href="<?= e($s['cta'][0]) ?>"<?= $i === 0 ? '' : ' tabindex="-1"' ?>><?= e($s['cta'][1]) ?></a>
+          </div>
+          <div class="slide-art" aria-hidden="true"><?= $s['icon'] ?></div>
+        </div>
+      </div>
+    <?php endforeach; ?>
+  </div>
+  <button class="c-arrow prev" type="button" aria-label="Slide sebelumnya" data-prev>‹</button>
+  <button class="c-arrow next" type="button" aria-label="Slide berikutnya" data-next>›</button>
+  <div class="c-dots">
+    <?php foreach ($slides as $i => $s): ?>
+      <button type="button" aria-label="Ke slide <?= $i + 1 ?>"<?= $i === 0 ? ' class="active"' : '' ?> data-dot="<?= $i ?>"></button>
+    <?php endforeach; ?>
+  </div>
+</section>
+
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
