@@ -1,18 +1,24 @@
 <?php
 require __DIR__ . '/includes/config.php';
-$shipments = require __DIR__ . '/data/shipments.php';
+require __DIR__ . '/includes/store.php';
+require __DIR__ . '/includes/ui.php';
 $bodyClass = 'fit';
 $pageTitle = 'Lacak Kiriman';
 
 $resi = strtoupper(trim((string)($_GET['resi'] ?? '')));
 $found = null;
 $notFound = false;
+$failed = false;
 if ($resi !== '') {
-    if (preg_match('/^[A-Z0-9\-\/]{4,30}$/', $resi) && isset($shipments[$resi])) {
-        $found = $shipments[$resi];
-    } else {
-        $notFound = true;
+    if (preg_match(STT_PATTERN, $resi)) {
+        try {
+            $found = shipment_find($resi);
+        } catch (Throwable $ex) {
+            error_log('lacak: ' . $ex->getMessage());
+            $failed = true;
+        }
     }
+    $notFound = !$found && !$failed;
 }
 require __DIR__ . '/includes/header.php';
 ?>
@@ -25,21 +31,22 @@ require __DIR__ . '/includes/header.php';
     </form>
 
     <?php if ($notFound): ?>
-      <div class="alert err">Status untuk nomor <b><?= e($resi) ?></b> belum tersedia secara online. Hubungi kami di <a href="<?= e(tel(SITE_PHONES[0])) ?>"><?= e(SITE_PHONES[0]) ?></a> dengan menyebutkan nomor STT/resi Anda.</div>
+      <div class="alert err">Nomor <b><?= e($resi) ?></b> tidak ditemukan. Periksa kembali nomornya, atau hubungi kami di <a href="<?= e(tel(SITE_PHONES[0])) ?>"><?= e(SITE_PHONES[0]) ?></a>.</div>
+    <?php endif; ?>
+    <?php if ($failed): ?>
+      <div class="alert err">Layanan pelacakan sedang bermasalah. Coba lagi sebentar atau hubungi kami di <a href="<?= e(tel(SITE_PHONES[0])) ?>"><?= e(SITE_PHONES[0]) ?></a>.</div>
     <?php endif; ?>
 
-    <?php if ($found): $events = array_reverse($found['events']); ?>
+    <?php if ($found): ?>
       <div class="card">
         <div class="track-head">
-          <div><small>STT / Resi</small><h3><?= e($resi) ?></h3></div>
-          <span class="badge <?= $found['done'] ? 'ok' : 'go' ?>"><?= $found['done'] ? 'Terkirim' : 'Dalam perjalanan' ?></span>
+          <div><small>STT / Resi</small><h3><?= e($found['stt']) ?></h3></div>
+          <?= status_badge($found) ?>
         </div>
-        <p><?= e($found['service']) ?> · <?= e($found['from']) ?> → <?= e($found['to']) ?> · Penerima: <?= e($found['receiver']) ?></p>
-        <ul class="timeline">
-          <?php foreach ($events as $i => [$time, $desc, $loc]): ?>
-            <li class="<?= $i === 0 ? 'now' : '' ?>"><time><?= e(date('d M Y, H:i', strtotime($time))) ?></time><b><?= e($desc) ?></b><span><?= e($loc) ?></span></li>
-          <?php endforeach; ?>
-        </ul>
+        <p><?= e(SERVICES[$found['service']] ?? $found['service']) ?> · <?= e($found['origin']) ?> → <?= e($found['destination']) ?><?= $found['receiver'] !== '' ? ' · Penerima: ' . e($found['receiver']) : '' ?></p>
+        <?php if ($found['events']): render_timeline($found['events']); else: ?>
+          <p class="hint">Belum ada pembaruan status.</p>
+        <?php endif; ?>
       </div>
     <?php endif; ?>
   </div>
