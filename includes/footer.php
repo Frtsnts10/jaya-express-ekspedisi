@@ -16,6 +16,6 @@
   </div>
   <div class="wrap copy">© <?= date('Y') ?> <?= e(COMPANY) ?>. All Rights Reserved. www.jaya-express.com</div>
 </footer>
-<script src="assets/js/app.js"></script>
+<script src="<?= e($base ?? '') ?>assets/js/app.js"></script>
 </body>
 </html>

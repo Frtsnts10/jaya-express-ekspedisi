@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+date_default_timezone_set('Asia/Jakarta');
+
 const SITE_NAME = 'Jaya Express';
 const COMPANY = 'PT. Jaya Express';
 const SITE_TAGLINE = 'Courier & Air Cargo Services — pengiriman darat, laut, dan udara';
