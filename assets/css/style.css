@@ -6,7 +6,7 @@ a{color:inherit}
 .narrow{max-width:720px}
 h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:.3em 0}
 h2{font-size:1.9rem;margin:0 0 .2em}
-h1 em{color:var(--accent);font-style:normal}
+h1 em{color:#ff7a6e;font-style:normal}
 .sub{color:var(--muted);margin:0 0 1.5rem}
 .site-header{position:sticky;top:0;z-index:10;background:#fff;color:var(--text);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:64px}
