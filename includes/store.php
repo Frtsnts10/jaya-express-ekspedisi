@@ -82,17 +82,18 @@ function sb_request(string $method, string $path, ?array $body = null): array
     if ($base === '' || $key === '') {
         throw new RuntimeException('Supabase belum dikonfigurasi');
     }
+    $headers = ['apikey: ' . $key, 'Content-Type: application/json', 'Prefer: return=representation'];
+    if (str_starts_with($key, 'eyJ')) {
+        // Kunci lama (service_role) berupa JWT: kirim juga sebagai Bearer.
+        // Kunci baru (sb_secret_...) bukan JWT dan hanya boleh lewat header apikey.
+        $headers[] = 'Authorization: Bearer ' . $key;
+    }
     $ch = curl_init($base . '/rest/v1/' . $path);
     curl_setopt_array($ch, [
         CURLOPT_CUSTOMREQUEST  => $method,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT        => 8,
-        CURLOPT_HTTPHEADER     => [
-            'apikey: ' . $key,
-            'Authorization: Bearer ' . $key,
-            'Content-Type: application/json',
-            'Prefer: return=representation',
-        ],
+        CURLOPT_HTTPHEADER     => $headers,
     ]);
     if ($body !== null) {
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($body, JSON_UNESCAPED_UNICODE));
