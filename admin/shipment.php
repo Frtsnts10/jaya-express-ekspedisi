@@ -151,7 +151,10 @@ require __DIR__ . '/../includes/header.php';
             <?php if ($shipment['weight_kg'] !== null): ?><div><dt>Berat</dt><dd><?= e((string)$shipment['weight_kg']) ?> kg</dd></div><?php endif; ?>
           </dl>
           <?php render_timeline($shipment['events']); ?>
-          <p><a href="/lacak.php?resi=<?= e(rawurlencode($shipment['stt'])) ?>" target="_blank" rel="noopener">Lihat halaman publik ↗</a></p>
+          <div class="toolbar" style="margin:8px 0 0;justify-content:flex-start">
+            <a class="btn btn-sm" href="/admin/print.php?stt=<?= e(rawurlencode($shipment['stt'])) ?>" target="_blank" rel="noopener">🖨 Cetak STT + QR</a>
+            <a href="/lacak.php?resi=<?= e(rawurlencode($shipment['stt'])) ?>" target="_blank" rel="noopener">Lihat halaman publik ↗</a>
+          </div>
         </div>
         <form class="card form" method="post">
           <h3 style="margin-top:0">Tambah status</h3>
