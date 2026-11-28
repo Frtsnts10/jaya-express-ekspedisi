@@ -13,7 +13,7 @@ $pageTitle = isset($pageTitle) ? $pageTitle . ' · ' . SITE_NAME : SITE_NAME . '
 <link rel="icon" href="assets/img/logo.png" type="image/png">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body<?= isset($bodyClass) ? ' class="' . e($bodyClass) . '"' : '' ?>>
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="index.php"><img src="assets/img/logo.png" alt="<?= e(COMPANY) ?>" width="360" height="179"></a>

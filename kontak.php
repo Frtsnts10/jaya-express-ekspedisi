@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/includes/config.php';
+$bodyClass = 'fit';
 $pageTitle = 'Kontak';
 $ok = false;
 $errors = [];
@@ -48,10 +49,12 @@ require __DIR__ . '/includes/header.php';
       <form class="card form" method="post">
         <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
         <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label>Nama<input name="name" value="<?= e($in['name']) ?>" required></label>
+        <div class="row">
+          <label>Nama<input name="name" value="<?= e($in['name']) ?>" required></label>
+          <label>Telepon<input name="phone" value="<?= e($in['phone']) ?>" required></label>
+        </div>
         <label>Email<input name="email" type="email" value="<?= e($in['email']) ?>" required></label>
-        <label>Telepon<input name="phone" value="<?= e($in['phone']) ?>" required></label>
-        <label>Pesan<textarea name="message" rows="5" required><?= e($in['message']) ?></textarea></label>
+        <label>Pesan<textarea name="message" rows="4" required><?= e($in['message']) ?></textarea></label>
         <button class="btn block">Kirim pesan</button>
       </form>
     </div>

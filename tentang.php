@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/includes/config.php';
+$bodyClass = 'fit';
 $pageTitle = 'Tentang Kami';
 require __DIR__ . '/includes/header.php';
 ?>
