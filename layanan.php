@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/includes/config.php';
 $services = require __DIR__ . '/data/services.php';
+$bodyClass = 'fit';
 $pageTitle = 'Layanan';
 require __DIR__ . '/includes/header.php';
 ?>

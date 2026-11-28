@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/includes/config.php';
 $shipments = require __DIR__ . '/data/shipments.php';
+$bodyClass = 'fit';
 $pageTitle = 'Lacak Kiriman';
 
 $resi = strtoupper(trim((string)($_GET['resi'] ?? '')));
@@ -17,7 +18,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 <section class="section">
   <div class="wrap narrow">
-    <h1>Lacak Kiriman</h1>
+    <h1 class="center">Lacak Kiriman</h1>
     <form class="card form inline" method="get">
       <input name="resi" value="<?= e($resi) ?>" placeholder="STT / Resi No" required>
       <button class="btn">Lacak</button>
