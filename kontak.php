@@ -36,11 +36,11 @@ require __DIR__ . '/includes/header.php';
   <div class="wrap grid-2">
     <div>
       <h1>Hubungi kami</h1>
-      <p class="sub">Tim kami membalas dalam 1 jam kerja.</p>
-      <p><b>Alamat</b><br><?= e(SITE_ADDRESS) ?></p>
-      <p><b>Telepon</b><br><?= e(SITE_PHONE) ?></p>
-      <p><b>Email</b><br><?= e(SITE_EMAIL) ?></p>
-      <a class="btn" href="https://wa.me/<?= e(SITE_WA) ?>">Chat WhatsApp</a>
+      <p class="sub">Tim kami siap membantu pertanyaan tarif, pengiriman, dan klaim.</p>
+      <p><b>Kantor Pusat</b><br><?= e(SITE_ADDRESS) ?></p>
+      <p><b>Telepon</b><br><?php foreach (SITE_PHONES as $n): ?><a href="<?= e(tel($n)) ?>"><?= e($n) ?></a><br><?php endforeach; ?></p>
+      <p><b>Email</b><br><a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a></p>
+      <p><b>Kantor Cabang</b><br><?= e(BRANCH_ADDRESS) ?><br><a href="<?= e(tel(BRANCH_PHONE)) ?>"><?= e(BRANCH_PHONE) ?></a></p>
     </div>
     <div>
       <?php if ($ok): ?><div class="alert okay">Terima kasih! Pesan Anda sudah kami terima.</div><?php endif; ?>
