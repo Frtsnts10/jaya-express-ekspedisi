@@ -2,19 +2,28 @@
 declare(strict_types=1);
 
 const SITE_NAME = 'Jaya Express';
-const SITE_TAGLINE = 'Ekspedisi cepat, aman, dan transparan ke seluruh Indonesia';
-const SITE_PHONE = '+62 21 5000 1234';
-const SITE_WA = '6281234567890';
-const SITE_EMAIL = 'halo@jaya-express.example';
-const SITE_ADDRESS = 'Jl. Raya Cakung Cilincing No. 88, Jakarta Utara';
+const COMPANY = 'PT. Jaya Express';
+const SITE_TAGLINE = 'Courier & Air Cargo Services — pengiriman darat, laut, dan udara';
+const FOUNDED = 2000;
+const SITE_PHONES = ['021-5406181', '021-54395344', '021-5448127'];
+const SITE_EMAIL = 'inquire@jaya-express.com';
+const SITE_ADDRESS = 'Jl. Nirmala Raya No. 37, Cengkareng Barat, Jakarta Barat';
+const BRANCH_ADDRESS = 'Jl. Lautze Raya No. 1';
+const BRANCH_PHONE = '0812 9048 4822';
 
 const NAV = [
     'index.php'   => 'Beranda',
+    'tentang.php' => 'Tentang Kami',
     'layanan.php' => 'Layanan',
-    'tarif.php'   => 'Cek Tarif',
     'lacak.php'   => 'Lacak Kiriman',
+    'syarat.php'  => 'Syarat & Ketentuan',
     'kontak.php'  => 'Kontak',
 ];
+
+function tel(string $n): string
+{
+    return 'tel:+62' . ltrim(preg_replace('/\D/', '', $n), '0');
+}
 
 function e(string $v): string
 {
@@ -42,9 +51,4 @@ function csrf_valid(?string $token): bool
     return ctype_digit($t)
         && (time() - (int)$t) < 7200
         && hash_equals(hash_hmac('sha256', $t, csrf_secret()), $sig);
-}
-
-function rupiah(int $n): string
-{
-    return 'Rp ' . number_format($n, 0, ',', '.');
 }

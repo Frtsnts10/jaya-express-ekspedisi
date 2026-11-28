@@ -6,9 +6,9 @@ Redesign konsep baru situs Jaya Express (PHP 8, tanpa framework/database).
     php -S localhost:8000
 
 ## Struktur
-- `index.php`, `layanan.php`, `tarif.php`, `lacak.php`, `kontak.php` — halaman
+- `index.php`, `tentang.php`, `layanan.php`, `lacak.php`, `syarat.php`, `kontak.php` — halaman
 - `includes/` — konfigurasi, header, footer
-- `data/` — katalog layanan, zona tarif, data resi contoh (ganti dengan database)
+- `data/` — layanan dan sumber data pelacakan (`shipments.php` masih kosong; hubungkan ke data STT/resi)
 - `storage/` — pesan kontak (`messages.jsonl`, tidak di-commit)
 
-Catatan: konten, tarif, dan data resi adalah placeholder; sesuaikan dengan data resmi perusahaan.
+Konten, logo, dan foto berasal dari situs jaya-express.com yang ada. Pelacakan online belum terhubung ke data resi.
