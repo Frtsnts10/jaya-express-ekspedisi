@@ -14,35 +14,37 @@ export default function HomePage() {
   const years = new Date().getFullYear() - FOUNDED;
   return (
     <>
-      <Carousel slides={SLIDES} />
+      <div className="home-fold">
+        <Carousel slides={SLIDES} />
 
-      <section className="hero">
-        <div className="wrap hero-grid">
-          <div>
-            <span className="pill">Sejak {FOUNDED} · Cengkareng, Jakarta Barat</span>
-            <h1>
-              Pengiriman <em>darat, laut, dan udara.</em>
-            </h1>
-            <p className="lead">
-              Kami hadir untuk memberikan pelayanan serta kemudahan bagi pelanggan dalam jasa pengiriman barang — dengan jaringan agen di berbagai kota dan harga yang kompetitif.
-            </p>
-            <div className="cta-row">
-              <Link className="btn" href="/kontak">
-                Hubungi Kami
-              </Link>
-              <Link className="btn btn-ghost" href="/lacak">
-                Lacak Kiriman
-              </Link>
+        <section className="hero">
+          <div className="wrap hero-grid">
+            <div>
+              <span className="pill">Sejak {FOUNDED} · Cengkareng, Jakarta Barat</span>
+              <h1>
+                Pengiriman <em>darat, laut, dan udara.</em>
+              </h1>
+              <p className="lead">
+                Kami hadir untuk memberikan pelayanan serta kemudahan bagi pelanggan dalam jasa pengiriman barang — dengan jaringan agen di berbagai kota dan harga yang kompetitif.
+              </p>
+              <div className="cta-row">
+                <Link className="btn" href="/kontak">
+                  Hubungi Kami
+                </Link>
+                <Link className="btn btn-ghost" href="/lacak">
+                  Lacak Kiriman
+                </Link>
+              </div>
             </div>
+            <form className="card track-card" action="/lacak" method="get">
+              <h3>Lacak kiriman</h3>
+              <label htmlFor="resi">STT / Resi No</label>
+              <input id="resi" name="resi" placeholder="Masukkan nomor STT/resi" required />
+              <button className="btn block">Lacak</button>
+            </form>
           </div>
-          <form className="card track-card" action="/lacak" method="get">
-            <h3>Lacak kiriman</h3>
-            <label htmlFor="resi">STT / Resi No</label>
-            <input id="resi" name="resi" placeholder="Masukkan nomor STT/resi" required />
-            <button className="btn block">Lacak</button>
-          </form>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section className="stats">
         <div className="wrap grid-4">
