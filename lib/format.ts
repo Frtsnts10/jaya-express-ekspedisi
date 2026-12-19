@@ -16,3 +16,12 @@ export function tgl(iso: string): string {
   const g = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
   return `${g('day')} ${BULAN[Number(g('month')) - 1]} ${g('year')}, ${g('hour')}:${g('minute')}`;
 }
+
+/** "Budi Santoso" -> "B*** S***": tampilan publik tanpa membuka nama lengkap. */
+export function maskName(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => Array.from(w)[0] + '***')
+    .join(' ');
+}
