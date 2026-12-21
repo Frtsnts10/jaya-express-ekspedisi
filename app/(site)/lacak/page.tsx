@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { StatusBadge } from '@/components/StatusBadge';
 import { Timeline } from '@/components/Timeline';
 import { SITE_PHONES, telHref } from '@/lib/config';
+import { maskName } from '@/lib/format';
 import { SERVICES, STT_PATTERN, store, type Shipment } from '@/lib/store';
 
 export const metadata: Metadata = { title: 'Lacak Kiriman' };
@@ -55,7 +56,7 @@ export default async function LacakPage({ searchParams }: { searchParams: Promis
               </div>
               <p>
                 {SERVICES[found.service as keyof typeof SERVICES] ?? found.service} · {found.origin} → {found.destination}
-                {found.receiver !== '' && ` · Penerima: ${found.receiver}`}
+                {found.receiver !== '' && ` · Penerima: ${maskName(found.receiver)}`}
               </p>
               {found.events.length ? <Timeline events={found.events} /> : <p className="hint">Belum ada pembaruan status.</p>}
             </div>
